@@ -1,8 +1,8 @@
 Here's a quick and dirty test plan for the new letsencrypt-auto. This new le-auto script removes our dependency on git, provides an upgrade mechanism for the install script itself, verifies Python packages with sha256, and makes many other fixes.
 
 1. Download https://raw.githubusercontent.com/erikrose/letsencrypt/letsencrypt-auto-release-testing-0.1.21/letsencrypt_auto/letsencrypt-auto, and save it to an executable file.
-2. Run ./letsencrypt-auto --version. (If you're on a Mac or other experimental platform, run ./letsencrypt-auto --debug --version)
-3. You should see it upgrade letsencrypt-auto, then install the letsencrypt Python packages, then finally actually run letsencrypt --version. It should look like this:
+2. Run `./letsencrypt-auto --version`. (If you're on a Mac or other experimental platform, run `./letsencrypt-auto --debug --version`)
+3. You should see it upgrade letsencrypt-auto, then install the letsencrypt Python packages, then finally actually run `letsencrypt --version`. It should look like this:
 ```
     % ./letsencrypt-auto --debug --version
     grep: /etc/os-release: No such file or directory
@@ -19,6 +19,6 @@ Here's a quick and dirty test plan for the new letsencrypt-auto. This new le-aut
        sudo /Users/erose/.local/share-test/letsencrypt/bin/letsencrypt --debug --version
     letsencrypt 0.1.22
 ```
-4. For bonus points, run the same (now self-replaced) command a second time, and confirm that it gets straight to the version-number-printing, without installing anything.
+4. For bonus points, run the same (now self-replaced) command a second time (`./letsencrypt-auto --version`), and confirm that it gets straight to the version-number-printing, without installing anything.
 5. Report your results in #letsencrypt-dev with your results (or message ErikRose if there are conversations in there you don't want to interrupt). Thank you! :-D
 6. This experimental test-only version of letsencrypt-auto will start an entirely new Python virtualenv. After you're done running the test scenario, you should delete this version of letsencrypt-auto; it will never upgrade any further in the future. You can delete the dir containing the virtualenv, too: ~/.local/share-test.
