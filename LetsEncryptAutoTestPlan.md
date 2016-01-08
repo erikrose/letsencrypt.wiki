@@ -1,6 +1,6 @@
 Here's a quick and dirty test plan for the new letsencrypt-auto. This new installer script removes our dependency on git, provides a signature-vouched upgrade mechanism for the install script itself, verifies Python packages with sha256, improves performance, and makes many other fixes.
 
-1. Download https://raw.githubusercontent.com/erikrose/letsencrypt/letsencrypt-auto-release-testing-0.1.21/letsencrypt_auto/letsencrypt-auto, and save it to an executable file.
+1. Download [the experimental `letsencrypt-auto`](https://raw.githubusercontent.com/erikrose/letsencrypt/letsencrypt-auto-release-testing-0.1.21/letsencrypt_auto/letsencrypt-auto), and save it to an executable file.
 2. Run `./letsencrypt-auto --version`. (If you're on a Mac or other experimental platform, run `./letsencrypt-auto --debug --version`)
 3. You should see it upgrade letsencrypt-auto, then install the letsencrypt Python packages, then finally actually run `letsencrypt --version`. It should look like this:
 ```
